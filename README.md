@@ -7,6 +7,28 @@ Perangkat portabel yang membaca ECG (AD8232) dan PPG (MAX30102), menghitung 8 fi
 
 > Bukan alat medis. Sistem divalidasi pada subjek sehat dan data MIT-BIH; belum diuji pada pasien aritmia.
 
+## Gambaran sistem
+
+**Alur penelitian.** Dari studi literatur sampai analisis hasil; cabang A pelatihan model (MIT-BIH), cabang B deployment dan pengujian.
+
+<p align="center"><img src="Figure%20Draf/Gambar_3_1_Diagram_Alir_Penelitian.png" alt="Diagram alir penelitian" width="650"></p>
+
+**Perangkat.** Skema rangkaian (kiri) dan prototipe jadi dengan elektroda ECG serta klip PPG (kanan).
+
+<p align="center"><img src="Figure%20Draf/circuit_image%20(2).png" alt="Skema rangkaian" width="300"> &nbsp; <img src="Figure%20Draf/Prototype/WhatsApp%20Image%202026-11-07%20at%2020.12.22.jpeg" alt="Prototipe ARMOR" width="300"></p>
+
+**Pemasangan pada subjek.** Elektroda RA, LA, RL di tubuh, klip PPG di jari, unit utama di pinggang.
+
+<p align="center"><img src="Figure%20Draf/Fig04_Electrode_placement_male_torso.png" alt="Penempatan elektroda" width="320"></p>
+
+**Mekanik.** Selungkup dan klip PPG cetak 3D (tampak terurai). Gambar teknik A3 ada di `Figure Draf/` (PDF).
+
+<p align="center"><img src="Figure%20Draf/Fig01_Exploded_view_enclosure.png" alt="Selungkup tampak terurai" width="420"> &nbsp; <img src="Figure%20Draf/Fig14_Exploded_view_finger_clip.png" alt="Klip PPG tampak terurai" width="420"></p>
+
+**Tampilan layar TFT.** (a) Normal, (b) bradikardia, (c) takikardia. Tiap layar menampilkan kurva ECG, kurva PPG, BPM, SpO2, dan status irama.
+
+<p align="center"><img src="Figure%20Draf/gambar_4_14_multikondisi_tft.png" alt="Tampilan layar TFT tiga kondisi" width="600"></p>
+
 ## Hasil utama (dari naskah akhir)
 
 | Aspek | Hasil |
@@ -18,6 +40,14 @@ Perangkat portabel yang membaca ECG (AD8232) dan PPG (MAX30102), menghitung 8 fi
 | Kalibrasi MAX30102 vs pulse oximeter (6 subjek) | MAE laju nadi 0,77 BPM, MAE SpO2 0,67% |
 | Uji 12 subjek sehat, 3 kondisi (36 pengukuran) | MAE laju jantung 1,31 BPM (RMSE 1,89 BPM), 100% dalam toleransi ≤ 5 BPM; MAE SpO2 1,89% |
 | Belum tercapai | presisi 72,46% dan F1-score 80,55% (target 80% dan 0,82) |
+
+**Metrik evaluasi model** (data uji MIT-BIH, target ≥ 80%): tiga varian, yaitu 20 fitur kandidat tanpa smoothing, 8 fitur terpilih tanpa smoothing, dan model akhir 8 fitur dengan smoothing 11 window.
+
+<p align="center"><img src="Figure%20Draf/gambar_4_10_metrik_evaluasi.png" alt="Metrik evaluasi model" width="620"></p>
+
+**Kalibrasi AD8232 terhadap simulator SKX-2000C.**
+
+<p align="center"><img src="Figure%20Draf/Gambar_3_8_Setup_Simulator_SKX2000C.png" alt="Setup simulator SKX-2000C" width="620"></p>
 
 ## Isi repositori
 
@@ -82,6 +112,11 @@ python logger_pengujian_subjek.py
 2. Isi ID subjek (S01–S12) dan kondisi: duduk istirahat (≥ 5 menit tenang), berbaring tenang (≥ 3 menit), pasca-aktivitas (laju > 100 BPM).
 3. Isi nilai referensi (BPM patient monitor, SpO2 pulse oximeter), lalu rekam minimal 60 detik (6 window 10 detik) per kondisi.
 4. Data tersimpan ganda: CSV lokal `data_mentah/armor_data_gabungan.csv` dan Google Sheets.
+
+Tampilan GUI logger (subjek diburamkan pada foto pengujian):
+
+<p align="center"><img src="Figure%20Draf/logger%20gui.png" alt="GUI logger" width="600"></p>
+<p align="center"><img src="Figure%20Draf/gambar_4_13_subjek_blurred_cropped.jpg" alt="Pengujian pada subjek" width="260"></p>
 
 ### 4. Penyimpanan Google Sheets
 
