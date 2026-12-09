@@ -1,0 +1,57 @@
+# ══════════════════════════════════════════════════════════════════════
+# Default-deny: this working directory mixes TA source code with a large
+# MIT-BIH dataset, generated outputs, and personal/thesis documents that
+# don't belong in version control. Only the code artifacts are allowed
+# through explicitly below.
+# ══════════════════════════════════════════════════════════════════════
+*
+!*/
+
+# Allowed source file types anywhere under kept directories
+!*.py
+!*.ipynb
+!*.ino
+!*.h
+!*.hpp
+!*.c
+!*.cpp
+!*.md
+!*.json
+!.gitignore
+!.mcp.json
+
+# saved_models/ holds the actual exported deployment artifacts (m2cgen .c,
+# scaler header, small .joblib bundles, test-vector .h/.csv) -- keep whole.
+!saved_models/**
+
+# ── Explicitly re-ignore datasets, generated output, and unrelated/personal
+#    material even though some contain otherwise-allowed extensions. ──────
+/MIT_BIH (CSV)/
+/mit-bih-arrhythmia-database-1.0.0/
+/output_preprocessing/
+/output_live_signals/
+/Reference/
+/Sempruyy/
+/_PEMULIHAN_GAMBAR_LAMA/
+/Basic ML/
+/LightGBM/
+/.claude/
+notebooks/.ipynb_checkpoints/
+**/.ipynb_checkpoints/
+**/__pycache__/
+**/build/
+*.tmp
+~$*
+~WRL*.tmp
+
+# ── Kode Apps Script (penerima Google Sheets) ─────────────────────────
+!*.gs
+
+# ── Rahasia & data lokal: JANGAN di-push (repo publik) ────────────────
+**/wifi_secrets.h
+**/logger_config.json
+**/logger.lock
+**/data_mentah/
+/Kalibrasi_ECG/hasil/
+/Drafting/
+**/Formulir_Informed_Consent_Draft.md
