@@ -32,6 +32,7 @@ Perangkat portabel yang membaca ECG (AD8232) dan PPG (MAX30102), menghitung 8 fi
 | `Kalibrasi_ECG/kalibrasi_ecg.py`, `Kalibrasi_PPG/` | Skrip dan protokol kalibrasi sensor |
 | `train_lightgbm_multimodal_STRUCTURED.py`, `Training_LightGBM.ipynb` | Pelatihan model dari MIT-BIH (fitur PPG disimulasikan) |
 | `saved_models/Deployment_Model_Multimodal/` | Model terekspor: `lgbm_aritmia_model.c`, `scaler_params.h` |
+| `Figure Draf/` | Figure naskah: diagram alir, foto prototipe dan layar TFT, setup simulator, gambar teknik selungkup dan klip PPG (PDF A3), Gerber PCB (`.zip`) |
 
 ## Perangkat keras
 
