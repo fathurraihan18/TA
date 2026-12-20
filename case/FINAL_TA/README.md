@@ -41,3 +41,6 @@ Render (butuh Blender `bpy`, di `case/final/`): `r_komponen.py`, `r_elektroda.py
 Gambar jurnal: `jurnal_gambar.py <FINAL_TA>` (pustaka `jfig.py`) dan `jurnal_caption.py`.
 Lembar dan PDF: `bash bangun_pdf.sh <python>` (butuh matplotlib, pillow, trimesh, shapely, reportlab, pypdf).
 Uji: `verify_perakitan.py` dan `../verify_penahan.py`.
+
+## Video edukasi LinkedIn
+Folder `10_Video_LinkedIn/`: video vertikal 1080x1920 (gabungan 47 detik dan tiga bab 16 detik), caption Inggris, daftar teks di layar, dan sumber pembuatnya. Detail gaya, sumber angka, dan hal yang perlu diketahui sebelum posting ada di `10_Video_LinkedIn/README.md`.

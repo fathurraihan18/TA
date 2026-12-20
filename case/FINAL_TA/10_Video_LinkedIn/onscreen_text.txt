@@ -1,0 +1,187 @@
+## ch1
+Does an ECG lead read the heart directly,
+or only the difference between two stickers?
+Typical: R wave 1 mV in Lead II, heart rate 75 BPM; amplitudes assumed, not measured
+ARMOR
+heartbeat shown 3× slower; heart and triangle not to scale
+NORMAL
+RA
+LA
+RL
+device
+heart
+LL
+not worn
+I
+II
+III
+heart vector
+Einthoven's triangle, front view
+Lead I
+= LA − RA
+Lead II
+= LL − RA
+Lead III
+= LL − LA
+snap
+gel
+skin
+an electrode, cut across
++
+−
+AD8232
+out
+inside the AD8232; noise drawn larger
+heart only
+same noise on both
+0
+16 s
+mV
+1
+RR 0.80 s, so 60 ÷ 0.80 = 75 BPM
+Lead I 0.00 + Lead III 0.00 = Lead II 0.00 mV
+ARMOR records Lead I only (LA minus RA); II and III follow, read here at each R peak
+Lead I 0.65 + Lead III 0.35 = Lead II 1.00 mV
+Lead I 0.64 + Lead III 0.34 = Lead II 0.98 mV
+Lead I 0.66 + Lead III 0.35 = Lead II 1.01 mV
+Lead I 0.61 + Lead III 0.33 = Lead II 0.94 mV
+
+## ch2
+Does the finger clip measure the blood itself,
+or only the light that comes back?
+Typical: red 660 nm, infrared 880 nm, pulse every 0.8 s; AC about 4 % of DC (assumed)
+ARMOR
+pulse shown 3× slower; AC drawn 10× larger; signal flipped so beats point up
+nail
+bone
+artery
+photodiode
+infrared LED
+red LED
+clip jaw
+light that comes back, divided by its own DC
+DC
+infrared
+red
+AC
+R = red AC ÷ infrared AC
+a bigger R means less oxygen
+artery wall
+red blood cell
+light in
+the artery swells with each beat, close up
+660
+880
+nm
+HbO₂
+Hb
+light absorbed by Hb (no oxygen) and HbO₂, schematic
+0
+16 s
+signal ÷ DC
+oxygen dips
+R = 0.49 SpO2 = 100 − 23.3 × (0.49 − 0.4) ≈ 98 %
+the red pulse over the infrared pulse gives R; a line fitted to a pulse oximeter turns R into SpO2
+R = 0.57 SpO2 = 100 − 23.3 × (0.57 − 0.4) ≈ 96 %
+R = 0.70 SpO2 = 100 − 23.3 × (0.70 − 0.4) ≈ 93 %
+R = 0.63 SpO2 = 100 − 23.3 × (0.63 − 0.4) ≈ 95 %
+
+## ch3
+Does the ESP32 look at the whole wave,
+or only eight numbers from each window?
+Typical: window 10 s, step 5 s; 60 trees of depth 3; threshold 0.45; vote of 11 windows
+ARMOR
+windows shown 5× faster; rhythm and numbers drawn for illustration
+latest 10 s window
+5 s earlier
+ECG
+PPG
+now
+10 s ago
+20 s ago
+cv_rr
+r_amp
+qrs_w
+qrs_w sd
+st
+st sd
+bpm_ppg
+rmssd_ppg
+6 from the ECG
+2 from the PPG
+ESP32
+60 small trees, 57 KB of code inside the ESP32
+chance of arrhythmia
+0.45
+p = 0.00
+last 11 windows, red means p at or above 0.45
+waiting for the first window
+ECG 75 BPM PPG 75 BPM
+NORMAL
+screen of the device
+≤ 0.10
+≤ 40
+≤ 60
+≤ 8
+≤ 105
+≤ 1.2
+−0.42
++0.10
+−0.30
++0.25
++0.12
++0.38
++0.30
++0.55
+yes means go left
+leaves add up over 60 trees
+one of the 60 trees, cut open (illustrative)
+0
+16 s
+p per window
+1
+ARITMIA
+cv_rr = 0.03 s ÷ 0.80 s = 0.04
+uneven gaps push cv_rr up; the trees weigh it against 7 other numbers, then 11 windows vote
+0.02
+1.00
+92
+1.1
+0.03
+0.00
+75
+20
+p = 0.03
+0 of 2 are red; more than half decides
+cv_rr = 0.02 s ÷ 0.80 s = 0.02
+1.0
+0 of 5 are red; more than half decides
+cv_rr = 0.01 s ÷ 0.80 s = 0.02
+0.28
+1.09
+105
+21.5
+−0.01
+0.06
+74
+413
+p = 0.96
+2 of 8 are red; more than half decides
+ECG 74 BPM PPG 74 BPM
+cv_rr = 0.23 s ÷ 0.81 s = 0.28
+0.31
+1.11
+107
+23.2
+433
+p = 0.97
+5 of 11 are red; more than half decides
+cv_rr = 0.25 s ÷ 0.81 s = 0.31
+0.30
+22.3
+77
+403
+8 of 11 are red; more than half decides
+ECG 77 BPM PPG 77 BPM
+cv_rr = 0.23 s ÷ 0.78 s = 0.30
+

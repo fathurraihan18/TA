@@ -1,0 +1,15 @@
+An ECG does not read the heart directly. It reads the voltage difference between two stickers on your skin.
+
+I made a 47 second explainer about that, using the portable arrhythmia monitor from my final-year project in Biomedical Engineering at ITERA. The device is called ARMOR: an AD8232 ECG front end, a MAX30102 finger clip, and an ESP32 that runs a LightGBM model on the device itself. The video asks one question per scene.
+
+Does an ECG lead read the heart, or only the difference between two stickers? Einthoven's triangle says Lead I is LA minus RA, Lead II is LL minus RA, and Lead III is LL minus LA. Add I and III and you get II, at every moment of the beat, because all three leads are differences between the same three points. ARMOR wears RA, LA and a reference electrode (RL) on the lower right abdomen, so it records Lead I only. The other two leads in the animation show the geometry. The device does not measure them.
+
+Does the finger clip measure the blood, or the light that comes back? The sensor sends red (660 nm) and infrared (880 nm) light through the fingertip and reads what reaches the photodiode. Divide the pulsing part by the steady part for each color, take the ratio, and you get R. A line fitted against a reference oximeter turns R into SpO2, roughly 100 minus 23.3 times (R minus 0.4). In my firmware Maxim's reference algorithm runs first and that line is the fallback. A fixed 2 point downward offset from calibration against a reference device is applied afterwards.
+
+Does the ESP32 look at the whole wave? No. Every 5 seconds it takes the last 10 seconds and reduces them to 8 numbers, 6 from the ECG and 2 from the PPG. Sixty small decision trees of depth 3 turn those numbers into one probability. At 0.45 or above the window counts as arrhythmia, and the screen only changes when more than half of the last 11 windows agree. One inference takes about 0.23 ms, and the C code on the ESP32 matched the Python model in 100 of 100 checks.
+
+The limits matter more than the animation. ARMOR is a student prototype, not a medical device. On MIT-BIH recordings, with cross validation split by recording, sensitivity was 90.7% but precision was 72.5% and F1 was 0.81, short of the 80% and 0.82 I aimed for. MIT-BIH has no PPG, so the PPG features were simulated from R peaks during training. On 12 healthy volunteers the heart rate error was 1.31 BPM and the SpO2 error was 1.89 percentage points. That says nothing yet about people who actually have an arrhythmia. Every number inside the animation is drawn for illustration, including the SpO2 dip.
+
+If you have validated a PPG feature set on real arrhythmia patients, I would like to hear how you did it.
+
+#BiomedicalEngineering #ECG #PPG #ESP32 #TinyML
